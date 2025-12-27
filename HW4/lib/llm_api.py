@@ -1,13 +1,12 @@
 import json
 import logging
 from datetime import datetime
-from typing import List, Dict
+from typing import Dict, List
+
 from openai import OpenAI
-from .prompts import (
-    SYSTEM_PROMPT,
-    EXTRACTION_PROMPT_TEMPLATE,
-    format_existing_deadlines,
-)
+
+from .prompts import (EXTRACTION_PROMPT_TEMPLATE, SYSTEM_PROMPT,
+                      format_existing_deadlines)
 
 logger = logging.getLogger(__name__)
 

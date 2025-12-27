@@ -1,15 +1,11 @@
-import os
 import json
-from telegram import Update
-from telegram.ext import (
-    Application,
-    CommandHandler,
-    MessageHandler,
-    filters,
-    ContextTypes,
-)
+import os
 from collections import defaultdict
+
 from openai import OpenAI
+from telegram import Update
+from telegram.ext import (Application, CommandHandler, ContextTypes,
+                          MessageHandler, filters)
 
 storage = defaultdict(list)
 

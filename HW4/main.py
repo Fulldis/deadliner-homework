@@ -1,5 +1,6 @@
 import logging
-from lib import Storage, LLMClient, DeadlineBot, parse_args
+
+from lib import DeadlineBot, LLMClient, Storage, parse_args
 
 logger = logging.getLogger(__name__)
 
@@ -43,6 +44,7 @@ def main():
             storage.close()
             logger.info("Storage closed")
         logger.info("Bot stopped")
+
 
 if __name__ == "__main__":
     main()

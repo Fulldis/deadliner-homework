@@ -1,16 +1,13 @@
 import logging
 import re
 from datetime import datetime
+
 from telegram import Update
-from telegram.ext import (
-    Application,
-    CommandHandler,
-    MessageHandler,
-    filters,
-    ContextTypes,
-)
-from .storage import Storage
+from telegram.ext import (Application, CommandHandler, ContextTypes,
+                          MessageHandler, filters)
+
 from .llm_api import LLMClient
+from .storage import Storage
 
 logger = logging.getLogger(__name__)
 
@@ -97,7 +94,9 @@ class DeadlineBot:
         all_chats = list(set(chats_with_messages + all_deadline_chats))
 
         if not all_chats:
-            await update.message.reply_text("No messages or deadlines stored yet. Add bot to group chats.")
+            await update.message.reply_text(
+                "No messages or deadlines stored yet. Add bot to group chats."
+            )
             return
 
         accessible_chats = []
@@ -107,14 +106,18 @@ class DeadlineBot:
                 member = await context.bot.get_chat_member(chat_id, user_id)
                 if member.status in ["member", "administrator", "creator"]:
                     accessible_chats.append(chat_id)
-                    if chat_id in chats_with_messages and self.should_process_chat(chat_id):
+                    if chat_id in chats_with_messages and self.should_process_chat(
+                        chat_id
+                    ):
                         chats_to_process.append(chat_id)
             except Exception as e:
                 logger.debug(f"User not in chat {chat_id}: {e}")
                 continue
 
         if not accessible_chats:
-            await update.message.reply_text("You are not a member of any chats with stored data.")
+            await update.message.reply_text(
+                "You are not a member of any chats with stored data."
+            )
             return
 
         if chats_to_process:
@@ -122,7 +125,9 @@ class DeadlineBot:
             for chat_id in chats_to_process:
                 await self.process_chat_messages(chat_id, context)
         else:
-            logger.debug("No chats need processing (no new messages or timeout not reached)")
+            logger.debug(
+                "No chats need processing (no new messages or timeout not reached)"
+            )
 
         deadlines = self.storage.get_deadlines_for_chats(accessible_chats)
         self.storage.cleanup_old_deadlines()
@@ -133,7 +138,7 @@ class DeadlineBot:
 
         response = "📅 *Your Deadlines:*\n\n"
         for idx, (chat_id, chat_name, dl) in enumerate(deadlines, 1):
-            chat_name_escaped = re.sub(r'([_*\[\]`])', r'\\\1', chat_name)
+            chat_name_escaped = re.sub(r"([_*\[\]`])", r"\\\1", chat_name)
 
             response += f"{idx}. *{dl['task']}*\n"
             response += f"   📆 Deadline: {dl['deadline']}"

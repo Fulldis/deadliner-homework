@@ -2,10 +2,10 @@
 Simple storage for messages and deadlines
 """
 
-import sqlite3
 import logging
+import sqlite3
 from datetime import datetime
-from typing import List, Dict, Tuple
+from typing import Dict, List, Tuple
 
 logger = logging.getLogger(__name__)
 
@@ -73,7 +73,9 @@ class Storage:
 
     def get_messages_for_chat(self, chat_id: int) -> List[Dict]:
         """Get all unprocessed messages for a specific chat"""
-        rows = self.conn.execute("SELECT * FROM messages WHERE chat_id = ?", (chat_id,)).fetchall()
+        rows = self.conn.execute(
+            "SELECT * FROM messages WHERE chat_id = ?", (chat_id,)
+        ).fetchall()
         return [
             {
                 "message_id": row["message_id"],

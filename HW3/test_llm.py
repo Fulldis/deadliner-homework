@@ -1,6 +1,7 @@
 # Тестирование API (беру бесплатный корпоративный, но можно любой поддерживающий openapi)
 
 import os
+
 from openai import OpenAI
 
 client = OpenAI(

@@ -1,13 +1,9 @@
-from telegram import Update, Chat
-from telegram.ext import (
-    Application,
-    CommandHandler,
-    MessageHandler,
-    filters,
-    ContextTypes,
-)
-from collections import defaultdict
 import os
+from collections import defaultdict
+
+from telegram import Chat, Update
+from telegram.ext import (Application, CommandHandler, ContextTypes,
+                          MessageHandler, filters)
 
 storage = defaultdict(list)
 
