@@ -13,7 +13,7 @@ def main():
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     )
 
-    logger.info("Starting Deadline Analyzer Bot (Production)")
+    logger.info("Starting Bot")
     logger.info(f"Database: {args.db_path}")
     logger.info(f"Update interval: {args.update_interval_minutes} minutes")
     logger.info(f"LLM: {args.llm_base_url} / {args.llm_model}")
